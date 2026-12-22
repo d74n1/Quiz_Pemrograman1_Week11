@@ -33,7 +33,7 @@ public class quiz {
 
             switch (menu) {
                 case 1:
-                    tampilkanDaftar();
+                    tampil_daftar();
                     break;
                 case 2:
                     System.out.print("Nama Pelanggan      : ");
@@ -53,7 +53,7 @@ public class quiz {
                 }
 
                 int idx = no - 1;
-                String cekHasil = cekSyarat(idx, hari);
+                String cekHasil = cek_syarat(idx, hari);
 
                 System.out.println("Pelanggan   : " + pelanggan);
                 System.out.println("Kendaraan   : " + nama[idx] + " (" + jenis[idx] + ", " + info[idx] + ")");
@@ -62,11 +62,11 @@ public class quiz {
                     int total = 0;
 
                     if (info[idx].equals("7 kursi")) {
-                        total = hitungBiaya(harga[idx], hari, 50000);
+                        total = hitung_biaya(harga[idx], hari, 50000);
                     } else if (info[idx].equals("Sport")) {
-                        total = hitungBiaya(harga[idx], hari, 25000);
+                        total = hitung_biaya(harga[idx], hari, 25000);
                     } else {
-                        total = hitungBiaya(harga[idx], hari);
+                        total = hitung_biaya(harga[idx], hari);
                     }
 
                     unit[idx]--;
@@ -83,7 +83,7 @@ public class quiz {
                 }
                 break;
                 case 3:
-                    tampilkanRekap();
+                    tampil_rekap();
                     break;
                 case 0:
                     System.out.println("Selesai");
@@ -96,7 +96,7 @@ public class quiz {
         in.close();
     }
 
-    static void tampilkanDaftar() {
+    static void tampil_daftar() {
         System.out.printf("%-4s %-15s %-7s %-9s %-9s %-5s %-8s%n",
             "No", "Nama", "Jenis", "Info", "Harga", "Unit", "Kondisi");
         for (int i = 0; i < nama.length; i++) {
@@ -105,7 +105,7 @@ public class quiz {
         }
     }
 
-    static int hitungBiaya(int harga, int hari) {
+    static int hitung_biaya(int harga, int hari) {
         int total = harga * hari;
         if (hari >= 5) {
            total = total - (int) (total * 0.10);
@@ -113,7 +113,7 @@ public class quiz {
         return total;
     }
 
-    static int hitungBiaya(int harga, int hari, int tambahan) {
+    static int hitung_biaya(int harga, int hari, int tambahan) {
         int total = (harga + tambahan) * hari;
         if (hari >= 5) {
             total = total - (int) (total * 0.10);
@@ -121,7 +121,7 @@ public class quiz {
         return total;
     }
 
-    static String cekSyarat(int indeks, int hari) {
+    static String cek_syarat(int indeks, int hari) {
         if (unit[indeks] <= 0) {
             return "Unit kendaraan tidak tersedia";
         }
@@ -134,7 +134,7 @@ public class quiz {
         return "OK";
     }
 
-    static void tampilkanRekap() {
+    static void tampil_rekap() {
         System.out.println("=== REKAP TRANSAKSI ===");
         System.out.printf("%-20s: %d%n", "Transaksi berhasil", berhasil);
         System.out.printf("%-20s: %d%n", "Transaksi gagal", gagal);
